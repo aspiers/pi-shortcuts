@@ -1,6 +1,6 @@
 {
   "name": "@siesing/pi-shortcuts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shortcut overlay extension for Pi coding-agent",
   "keywords": [
     "pi-package",
