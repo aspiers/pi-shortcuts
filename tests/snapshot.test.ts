@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { VERSION as PI_VERSION } from "@earendil-works/pi-coding-agent";
 import type { BuiltinSnapshot } from "../types.ts";
 import fallbackSnapshot from "../generated/builtin-keybindings.json" with { type: "json" };
 import { BUILTIN_PRESENTATION_META, FALLBACK_BUILTIN_CATEGORY } from "../builtin-metadata.ts";
@@ -147,7 +148,8 @@ test("snapshotToRows falls back for unknown ids", () => {
   assert.equal(rows[0]?.keybindingId, "app.future.magic");
 });
 
-test("bundled fallback snapshot is parseable", () => {
+test("bundled fallback snapshot targets the installed pi version", () => {
   const parsed = parseBuiltinSnapshot(fallbackSnapshot);
+  assert.equal(parsed.piVersion, PI_VERSION);
   assert.ok(parsed.bindings.length > 0);
 });

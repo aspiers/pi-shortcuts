@@ -4,6 +4,7 @@ export const CATEGORY_ORDER = [
   "Cursor",
   "Deletion",
   "Kill Ring & Clipboard",
+  "Selection",
   "Session",
   "Models & Thinking",
   "Display",

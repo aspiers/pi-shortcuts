@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "generatorVersion": 1,
-  "piVersion": "0.68.0",
+  "piVersion": "0.75.1",
   "platform": "win32",
-  "generatedAt": "2026-04-22T20:49:27.586Z",
+  "generatedAt": "2026-05-18T08:16:25.544Z",
   "bindings": [
     {
       "id": "tui.editor.cursorUp",

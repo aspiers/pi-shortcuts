@@ -39,6 +39,13 @@ export const BUILTIN_PRESENTATION_META: Record<string, BuiltinPresentationMeta> 
   "tui.editor.undo": { category: "Kill Ring & Clipboard", name: "Undo", order: 30 },
   "tui.input.copy": { category: "Kill Ring & Clipboard", name: "Copy selection", order: 40 },
 
+  "tui.select.up": { category: "Selection", name: "Move selection up", order: 10 },
+  "tui.select.down": { category: "Selection", name: "Move selection down", order: 20 },
+  "tui.select.pageUp": { category: "Selection", name: "Page selection up", order: 30 },
+  "tui.select.pageDown": { category: "Selection", name: "Page selection down", order: 40 },
+  "tui.select.confirm": { category: "Selection", name: "Confirm selection", order: 50 },
+  "tui.select.cancel": { category: "Selection", name: "Cancel selection", order: 60 },
+
   "app.session.new": { category: "Session", name: "Start new session", order: 10 },
   "app.session.tree": { category: "Session", name: "Open session tree", order: 20 },
   "app.session.fork": { category: "Session", name: "Fork session", order: 30 },

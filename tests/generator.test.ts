@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSnapshotFromDefinitions } from "../generator.ts";
+import { buildSnapshotFromDefinitions, generateBuiltinSnapshot } from "../generator.ts";
+import { BUILTIN_PRESENTATION_META } from "../builtin-metadata.ts";
 
 test("buildSnapshotFromDefinitions normalizes string and array default keys", () => {
   const snapshot = buildSnapshotFromDefinitions(
@@ -29,4 +30,13 @@ test("buildSnapshotFromDefinitions normalizes string and array default keys", ()
       description: "Open model selector",
     },
   ]);
+});
+
+test("current pi keybindings all have presentation metadata", async () => {
+  const snapshot = await generateBuiltinSnapshot();
+  const missingMetadataIds = snapshot.bindings
+    .map((binding) => binding.id)
+    .filter((id) => !(id in BUILTIN_PRESENTATION_META));
+
+  assert.deepEqual(missingMetadataIds, []);
 });
