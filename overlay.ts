@@ -1,4 +1,4 @@
-import type { ExtensionContext, Theme } from "@mariozechner/pi-coding-agent";
+import type { ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import {
   CURSOR_MARKER,
   Key,
@@ -6,7 +6,7 @@ import {
   truncateToWidth,
   type Focusable,
   visibleWidth,
-} from "@mariozechner/pi-tui";
+} from "@earendil-works/pi-tui";
 import { getFirstMatchParts, highlightFirstMatch } from "./highlight";
 import { CATEGORY_ORDER, type FlatOverlayLine, type KeybindingRow } from "./types";
 

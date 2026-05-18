@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { VERSION as PI_VERSION } from "@mariozechner/pi-coding-agent";
+import { VERSION as PI_VERSION } from "@earendil-works/pi-coding-agent";
 import type { BuiltinSnapshot } from "./types";
 
 export const SNAPSHOT_SCHEMA_VERSION = 1;
@@ -40,7 +40,7 @@ export function buildSnapshotFromDefinitions(
 export async function loadInstalledPiKeybindingsModule(): Promise<{
   KEYBINDINGS: Record<string, KeybindingDefinitionLike>;
 }> {
-  const piEntryUrl = await import.meta.resolve("@mariozechner/pi-coding-agent");
+  const piEntryUrl = await import.meta.resolve("@earendil-works/pi-coding-agent");
   const piEntryPath = fileURLToPath(piEntryUrl);
   const keybindingsPath = path.resolve(path.dirname(piEntryPath), "core", "keybindings.js");
 

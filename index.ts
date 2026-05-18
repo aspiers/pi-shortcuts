@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { VERSION as PI_VERSION, type ExtensionAPI, type ExtensionContext } from "@mariozechner/pi-coding-agent";
-import { Key } from "@mariozechner/pi-tui";
+import { VERSION as PI_VERSION, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { Key } from "@earendil-works/pi-tui";
 import fallbackSnapshot from "./generated/builtin-keybindings.json" with { type: "json" };
 import { readJsonFile, writeJsonFileAtomic } from "./cache";
 import {
