@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import keybindingsOverlayExtension, {
+import {
   applyKeybindingOverrides,
   formatKeybindingValue,
   formatKeyToken,
   loadBuiltinRows,
   normalizeExtensionCommandRows,
+  registerKeybindingsOverlay,
 } from "../index.ts";
 import type { CommandLike, KeybindingRow } from "../types.ts";
 
@@ -176,23 +177,23 @@ test("loadBuiltinRows refreshes a stale snapshot and applies overrides", async (
   });
 });
 
-test("extension registers the /shortcuts command", () => {
+test("extension registers the /shortcuts command and configured shortcut", () => {
   const commands: Array<{ name: string; description?: string }> = [];
-  const shortcuts: Array<{ description?: string }> = [];
+  const shortcuts: Array<{ key: unknown; description?: string }> = [];
 
   const extensionApi: Pick<ExtensionAPI, "registerCommand" | "registerShortcut" | "getCommands"> = {
     registerCommand(name: string, options: { description?: string }) {
       commands.push({ name, description: options.description });
     },
-    registerShortcut(_key: unknown, options: { description?: string }) {
-      shortcuts.push({ description: options.description });
+    registerShortcut(key: unknown, options: { description?: string }) {
+      shortcuts.push({ key, description: options.description });
     },
     getCommands() {
       return [];
     },
   };
 
-  keybindingsOverlayExtension(extensionApi);
+  registerKeybindingsOverlay(extensionApi, "alt+s");
 
   assert.deepEqual(commands, [
     {
@@ -200,5 +201,31 @@ test("extension registers the /shortcuts command", () => {
       description: "Show searchable keybindings & commands overlay",
     },
   ]);
-  assert.equal(shortcuts.length, 1);
+  assert.deepEqual(shortcuts, [
+    {
+      key: "alt+s",
+      description: "Show searchable keybindings & commands overlay",
+    },
+  ]);
+});
+
+test("extension keeps /shortcuts when its shortcut is disabled", () => {
+  const commands: string[] = [];
+  let shortcutCount = 0;
+  const extensionApi: Pick<ExtensionAPI, "registerCommand" | "registerShortcut" | "getCommands"> = {
+    registerCommand(name: string) {
+      commands.push(name);
+    },
+    registerShortcut() {
+      shortcutCount += 1;
+    },
+    getCommands() {
+      return [];
+    },
+  };
+
+  registerKeybindingsOverlay(extensionApi, undefined);
+
+  assert.deepEqual(commands, ["shortcuts"]);
+  assert.equal(shortcutCount, 0);
 });

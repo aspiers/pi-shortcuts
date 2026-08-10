@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { VERSION as PI_VERSION, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { Key } from "@earendil-works/pi-tui";
+import type { KeyId } from "@earendil-works/pi-tui";
 import fallbackSnapshot from "./generated/builtin-keybindings.json" with { type: "json" };
 import { readJsonFile, writeJsonFileAtomic } from "./cache";
 import {
@@ -10,8 +10,9 @@ import {
   SNAPSHOT_GENERATOR_VERSION,
   SNAPSHOT_SCHEMA_VERSION,
 } from "./generator";
-import { formatKeybindingValue, formatKeyToken } from "./key-format";
+import { formatKeybindingValue } from "./key-format";
 import { openKeybindingsOverlay } from "./overlay";
+import { configuredShortcut } from "./settings";
 import {
   isSnapshotStale,
   parseBuiltinSnapshot,
@@ -25,6 +26,7 @@ import type {
 } from "./types";
 
 type KeybindingOverrideMap = Record<string, string>;
+type OverlayExtensionApi = Pick<ExtensionAPI, "getCommands" | "registerCommand" | "registerShortcut">;
 
 interface LoadBuiltinRowsOptions {
   cachePath?: string;
@@ -145,17 +147,17 @@ export async function loadBuiltinRows(options: LoadBuiltinRowsOptions = {}): Pro
   return applyKeybindingOverrides(snapshotToRows(snapshot), overrides);
 }
 
-async function buildRows(pi: ExtensionAPI): Promise<KeybindingRow[]> {
+async function buildRows(pi: Pick<ExtensionAPI, "getCommands">): Promise<KeybindingRow[]> {
   const builtinRows = await loadBuiltinRows();
   const extensionRows = normalizeExtensionCommandRows(pi.getCommands() as CommandLike[]);
   return [...builtinRows, ...extensionRows];
 }
 
-async function showOverlay(pi: ExtensionAPI, ctx: ExtensionContext): Promise<void> {
+async function showOverlay(pi: Pick<ExtensionAPI, "getCommands">, ctx: ExtensionContext): Promise<void> {
   await openKeybindingsOverlay(ctx, { rows: await buildRows(pi) });
 }
 
-export default function keybindingsOverlayExtension(pi: ExtensionAPI) {
+export function registerKeybindingsOverlay(pi: OverlayExtensionApi, shortcut: KeyId | undefined) {
   pi.registerCommand("shortcuts", {
     description: "Show searchable keybindings & commands overlay",
     handler: async (_args, ctx) => {
@@ -163,10 +165,16 @@ export default function keybindingsOverlayExtension(pi: ExtensionAPI) {
     },
   });
 
-  pi.registerShortcut(Key.ctrlAlt("k"), {
-    description: "Show searchable keybindings & commands overlay",
-    handler: async (ctx) => {
-      await showOverlay(pi, ctx);
-    },
-  });
+  if (shortcut) {
+    pi.registerShortcut(shortcut, {
+      description: "Show searchable keybindings & commands overlay",
+      handler: async (ctx) => {
+        await showOverlay(pi, ctx);
+      },
+    });
+  }
+}
+
+export default function keybindingsOverlayExtension(pi: ExtensionAPI) {
+  registerKeybindingsOverlay(pi, configuredShortcut());
 }

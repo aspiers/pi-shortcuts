@@ -27,6 +27,7 @@
     "key-format.ts",
     "overlay.ts",
     "snapshot.ts",
+    "settings.ts",
     "types.ts",
     "README.md",
     "LICENSE"

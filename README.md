@@ -16,7 +16,7 @@ It gives you a fast in-app reference for pi's built-in keybindings and any exten
 - Highlights the first match in each row
 - Detects overrides from `~/.pi/agent/keybindings.json`
 - Marks customized built-in keybindings in the UI
-- Opens from both a slash command and a keyboard shortcut
+- Opens from both a slash command and a configurable keyboard shortcut
 
 ## Installation
 
@@ -39,7 +39,25 @@ pi install -l npm:@siesing/pi-shortcuts
 Open the overlay with either:
 
 - `/shortcuts`
-- `Ctrl+Alt+K`
+- `Ctrl+Alt+K` (configurable)
+
+### Shortcut configuration
+
+The shortcut defaults to `Ctrl+Alt+K`. Configure it in `~/.pi/agent/pi-shortcuts.json`:
+
+```json
+{
+  "shortcut": "alt+s"
+}
+```
+
+Use a [valid Pi key identifier](https://github.com/earendil-works/pi-mono/blob/main/packages/coding-agent/docs/keybindings.md), such as `alt+s`. Set `shortcut` to `none`, `off`, or `false` to disable only the shortcut while keeping `/shortcuts` available. Run `/reload` after changing it.
+
+`PI_SHORTCUTS_KEY` overrides the saved setting for one process, which is useful for project-specific behavior:
+
+```bash
+PI_SHORTCUTS_KEY=none pi
+```
 
 Screenshot:
 
